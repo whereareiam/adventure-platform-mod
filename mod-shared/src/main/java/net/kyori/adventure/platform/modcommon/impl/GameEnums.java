@@ -1,7 +1,7 @@
 /*
  * This file is part of adventure-platform-mod, licensed under the MIT License.
  *
- * Copyright (c) 2020-2024 KyoriPowered
+ * Copyright (c) 2020-2026 KyoriPowered
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -50,9 +50,11 @@ public final class GameEnums {
     BossBar.Overlay.NAMES
   );
 
+  // Later versions of Adventure know sources this version of the game does not, such as ui: they play as master, the
+  // source the game itself used for them.
   public static final MappedRegistry<SoundSource, Sound.Source> SOUND_SOURCE = MappedRegistry.named(
     SoundSource.class,
-    byNameProvider(SoundSource.class, SoundSource::getName),
+    byNameProvider(SoundSource.class, SoundSource::getName, SoundSource.MASTER),
     Sound.Source.class,
     Sound.Source.NAMES
   );
@@ -71,6 +73,14 @@ public final class GameEnums {
     }
 
     return sources::get;
+  }
+
+  static <E extends Enum<E>> Function<String, E> byNameProvider(final Class<E> clazz, final Function<E, String> nameProvider, final E fallback) {
+    final Function<String, @Nullable E> byName = byNameProvider(clazz, nameProvider);
+    return name -> {
+      final @Nullable E element = byName.apply(name);
+      return element == null ? fallback : element;
+    };
   }
 
   private GameEnums() {

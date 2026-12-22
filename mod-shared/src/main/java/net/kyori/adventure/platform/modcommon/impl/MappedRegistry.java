@@ -1,7 +1,7 @@
 /*
  * This file is part of adventure-platform-mod, licensed under the MIT License.
  *
- * Copyright (c) 2020-2024 KyoriPowered
+ * Copyright (c) 2020-2026 KyoriPowered
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -71,8 +71,9 @@ public class MappedRegistry<Mc, Adv> {
       if (mcElement == null) {
         throw new ExceptionInInitializerError("Unknown MC element for Adventure " + mcName);
       }
-      this.mcToAdventure.put(mcElement, advElement);
       this.adventureToMc.put(advElement, mcElement);
+      // Several Adventure elements may share one of the game's; the first is its namesake, additions come last.
+      this.mcToAdventure.putIfAbsent(mcElement, advElement);
     }
 
     checkCoverage(this.mcToAdventure, mcValues.get());

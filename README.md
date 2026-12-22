@@ -1,3 +1,9 @@
+> **A fork for Minecraft 1.21.1.** Kyori's last version for 1.21.1, 6.0.1, cannot play a sound or show a boss bar when a
+> mod brings Adventure 4.22 or later. This fork publishes it with that fixed as
+> `net.kyori:adventure-platform-neoforge:6.0.1.1` at `https://registry.whereareiam.me/maven/packages`. It is not
+> affiliated with Kyori; for every other version use the
+> [original](https://github.com/PaperMC/adventure-platform-mod).
+
 # adventure-platform-mod
 
 ![GitHub Workflow Status (branch)](https://img.shields.io/github/actions/workflow/status/KyoriPowered/adventure-platform-mod/build.yml?branch=mc/1.21) [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![Maven Central](https://img.shields.io/maven-central/v/net.kyori/adventure-platform-mod-shared?label=stable)](https://search.maven.org/search?q=g:net.kyori%20AND%20a:adventure*) ![Sonatype Nexus (Snapshots)](https://img.shields.io/nexus/s/net.kyori/adventure-platform-mod-shared?label=dev&server=https%3A%2F%2Fs01.oss.sonatype.org)

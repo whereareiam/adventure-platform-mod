@@ -39,14 +39,13 @@ allprojects {
   }
 
   indra {
-    github("KyoriPowered", "adventure-platform-mod") {
+    github("whereareiam", "adventure-platform-mod") {
       ci(true)
     }
     javaVersions().target(21)
     mitLicense()
     checkstyle(libs.versions.checkstyle.get())
 
-    signWithKeyFromPrefixedProperties("kyori")
     configurePublications {
       pom {
         developers {

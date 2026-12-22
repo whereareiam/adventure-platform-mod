@@ -1,0 +1,37 @@
+name: Publish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: NeoForge artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The style check compares with origin/mc/1.21.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: whereareiam/devops/primitive/setup/gradle@v3
+
+      - name: Build and check
+        run: ./gradlew --no-daemon :adventure-platform-mod-shared:build :adventure-platform-neoforge:build
+
+      - name: Publish
+        uses: whereareiam/devops/composite/package/maven/publish@v3
+        with:
+          visibility: public
+          command: >-
+            ./gradlew --no-daemon
+            :adventure-platform-neoforge:adventure-platform-neoforge-services:publishMavenPublicationToForkRepository
+            :adventure-platform-mod-shared:publishMavenPublicationToForkRepository
+            :adventure-platform-neoforge:publishMavenPublicationToForkRepository

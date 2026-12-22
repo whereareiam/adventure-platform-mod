@@ -11,6 +11,29 @@ indraCrossdoc {
   }
 }
 
+// The fork publishes to its own registry, without Kyori's signature.
+publishing {
+  repositories {
+    maven {
+      name = "fork"
+      val base = providers.environmentVariable("PUBLISH_MAVEN_BASE_URL").orElse("https://registry.whereareiam.me/maven")
+      val repository = providers.environmentVariable("PUBLISH_MAVEN_REPOSITORY").orElse("packages")
+      url = uri("${base.get()}/${repository.get()}")
+      credentials {
+        username = providers.environmentVariable("PUBLISH_USER").orNull
+        password = providers.environmentVariable("PUBLISH_TOKEN").orNull
+      }
+    }
+  }
+  publications.configureEach {
+    val signature = "sign${name.replaceFirstChar(Char::uppercase)}Publication"
+    tasks.withType<Sign>().matching { it.name == signature }.configureEach {
+      enabled = false
+      signatures.clear()
+    }
+  }
+}
+
 tasks {
   javadoc {
     val options = this.options as StandardJavadocDocletOptions
